@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Détails du rendez-vous</title>
+<h1>Détails du rendez-vous</h1>
+<p>Patient : {{ rdv.patient.get_full_name|default:rdv.patient.username }}</p>
+<p>Médecin : {{ rdv.doctor.get_full_name|default:rdv.doctor.username }}</p>
+<p>{{ rdv.scheduled_at }} · {{ rdv.duration_minutes }} minutes · {{ rdv.get_status_display }}</p>
+<p>Motif : {{ rdv.reason }}</p>
+{% if rdv.prescription %}<a href="{{ rdv.prescription.url }}">Ordonnance</a>{% else %}<p>Aucune ordonnance</p>{% endif %}
+<p><a href="{% url 'appointments:mes_rdv' rdv.patient_id %}">Mes rendez-vous</a></p></html>

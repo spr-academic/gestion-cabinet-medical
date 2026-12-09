@@ -61,7 +61,7 @@ class Appointment(models.Model):
 
     # ? Design decision: Provide a readable appointment representation.
     def __str__(self):
-        return f"{self.patient} - {self.doctor} - {self.scheduled_at}"
+        return f"{self.patient} - {self.doctor} - {self.scheduled_at:%d/%m/%Y %H:%M} ({self.get_status_display()})"
 
     def clean(self):
         # NOTE: Call the inherited model validation method.

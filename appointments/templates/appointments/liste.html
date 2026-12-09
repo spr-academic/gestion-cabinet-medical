@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>{{ title }}</title>
+<h1>{{ title }}</h1>
+<table>
+<tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Statut</th><th>Fiche</th></tr>
+{% for rdv in appointments %}
+<tr><td>{{ rdv.scheduled_at }}</td><td>{{ rdv.doctor.get_full_name|default:rdv.doctor.username }}</td>
+<td>{{ rdv.patient.get_full_name|default:rdv.patient.username }}</td><td>{{ rdv.get_status_display }}</td>
+<td><a href="{% url 'appointments:detail_rdv' rdv.patient_id rdv.pk %}">Détails</a></td></tr>
+{% empty %}<tr><td colspan="5">Aucun rendez-vous.</td></tr>{% endfor %}
+</table></html>
