@@ -25,6 +25,8 @@ Créer les spécialités depuis le tableau de bord. Les formulaires de création
 
 La liste affiche 25 rendez-vous par page. Pour chaque médecin, la colonne « Minutes confirmées du médecin aujourd’hui » indique la durée totale de ses rendez-vous confirmés à la date du jour.
 
+- Rechercher par nom ou CIN du patient, ou par nom ou matricule du médecin.
+- Les rendez-vous les plus récents s’affichent en premier.
 - Filtrer selon le statut, le médecin ou la période (« Aujourd’hui », « Cette semaine », « À venir »).
 - Sélectionner les rendez-vous puis choisir l’action « Confirmer les rendez-vous sélectionnés » ou « Annuler les rendez-vous sélectionnés ».
 - Ouvrir une fiche pour consulter ou modifier le rendez-vous.
@@ -35,3 +37,20 @@ La liste affiche 25 rendez-vous par page. Pour chaque médecin, la colonne « Mi
 | Planification | Date du rendez-vous, durée en minutes et statut |
 | Dossier | Motif et ordonnance |
 | Suivi | Dates de création et de mise à jour, en lecture seule |
+
+## Groupe Secrétaires
+
+Dans « Groupes », créer le groupe « Secrétaires » avec les permissions suivantes.
+
+| Modèle | Permissions |
+| --- | --- |
+| Rendez-vous (`Appointment`) | Voir, ajouter et modifier |
+| Médecin (`Doctor`) | Voir |
+| Patient (`Patient`) | Voir |
+| Spécialité (`Speciality`) | Voir |
+
+Dans « Utilisateurs », créer `secretaire1` avec un mot de passe choisi localement. Rouvrir sa fiche, cocher « Statut équipe », laisser « Statut super-utilisateur » décoché et ajouter le compte au groupe « Secrétaires ». Se reconnecter avec ce compte pour vérifier que la suppression est réservée au superutilisateur dans cet exercice.
+
+## Données de démonstration
+
+Dans le tableau de bord, ajouter au moins cinq spécialités, cinq médecins, cinq patients et dix rendez-vous fictifs. Utiliser des adresses distinctes et varier les médecins, les dates et les statuts. Joindre un PDF fictif à l’un des rendez-vous pour vérifier le lien vers l’ordonnance dans le front-office.
