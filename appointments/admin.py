@@ -43,6 +43,11 @@ class AppointmentDateFilter(admin.SimpleListFilter):
 class AppointmentAdmin(admin.ModelAdmin):
     list_display = ("scheduled_at", "doctor", "patient", "status", "duration_minutes", "confirmed_minutes")
     list_filter = ("status", "doctor", AppointmentDateFilter)
+    search_fields = (
+        "patient__last_name", "patient__national_id",
+        "doctor__last_name", "doctor__registration_number",
+    )
+    ordering = ("-scheduled_at",)
     list_select_related = ("doctor", "patient")
     list_per_page = 25
     autocomplete_fields = ("doctor", "patient")
@@ -69,10 +74,10 @@ class AppointmentAdmin(admin.ModelAdmin):
     def confirmed_minutes(self, obj):
         return obj.daily_minutes
 
-    @admin.action(description="Confirmer les rendez-vous sélectionnés")
+    @admin.action(permissions=["change"], description="Confirmer les rendez-vous sélectionnés")
     def confirm_appointments(self, request, queryset):
         queryset.update(status=Appointment.Status.CONFIRMED, updated_at=timezone.now())
 
-    @admin.action(description="Annuler les rendez-vous sélectionnés")
+    @admin.action(permissions=["change"], description="Annuler les rendez-vous sélectionnés")
     def cancel_appointments(self, request, queryset):
         queryset.update(status=Appointment.Status.CANCELLED, updated_at=timezone.now())
