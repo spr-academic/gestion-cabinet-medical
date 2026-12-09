@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Fiche médecin</title>
+<h1>{{ doctor.get_full_name|default:doctor.username }}</h1>
+<p>Matricule : {{ doctor.pk }} · Téléphone : {{ doctor.phone_number }}</p>
+<h2>Spécialités</h2>
+<ul>{% for speciality in doctor.specialities.all %}<li>{{ speciality }}</li>{% empty %}<li>Aucune spécialité.</li>{% endfor %}</ul>
+<h2>Rendez-vous et patients</h2>
+<ul>{% for rdv in appointments %}<li>{{ rdv.scheduled_at }} — {{ rdv.patient.get_full_name|default:rdv.patient.username }}</li>{% empty %}<li>Aucun rendez-vous.</li>{% endfor %}</ul>
+<a href="{% url 'cabinet:liste_medecins' %}">Liste des médecins</a></html>
