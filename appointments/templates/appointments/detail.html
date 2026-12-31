@@ -6,4 +6,4 @@
 <p>{{ rdv.scheduled_at }} · {{ rdv.duration_minutes }} minutes · {{ rdv.get_status_display }}</p>
 <p>Motif : {{ rdv.reason }}</p>
 {% if rdv.prescription %}<a href="{{ rdv.prescription.url }}">Ordonnance</a>{% else %}<p>Aucune ordonnance</p>{% endif %}
-<p><a href="{% url 'appointments:mes_rdv' rdv.patient_id %}">Mes rendez-vous</a></p></html>
+<p><a href="{% url 'appointments:mes_rdv' rdv.patient.user_ptr_id %}">Mes rendez-vous</a></p></html>

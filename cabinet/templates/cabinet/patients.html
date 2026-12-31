@@ -4,7 +4,7 @@
 <ul>
 {% for patient in patients %}
   <li>{{ patient.get_full_name|default:patient.username }}
-    — <a href="{% url 'appointments:mes_rdv' patient.pk %}">Mes rendez-vous</a></li>
+    — <a href="{% url 'appointments:mes_rdv' patient.user_ptr_id %}">Mes rendez-vous</a></li>
 {% empty %}
   <li>Aucun patient.</li>
 {% endfor %}

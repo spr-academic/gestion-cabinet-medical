@@ -15,7 +15,7 @@ def appointments_by_status(request, status):
 
 
 def MesRdv(request, patient_id):
-    patient = get_object_or_404(Patient, pk=f"{patient_id:08d}")
+    patient = get_object_or_404(Patient, user_ptr_id=patient_id)
     appointments = patient.appointment_set.select_related("doctor", "patient")
     return render(request, "appointments/liste.html", {"appointments": appointments, "title": "Mes rendez-vous"})
 
@@ -23,6 +23,6 @@ def MesRdv(request, patient_id):
 def DetailRdv(request, patient_id, rdv_id):
     rdv = get_object_or_404(
         Appointment.objects.select_related("doctor", "patient"),
-        pk=rdv_id, patient_id=f"{patient_id:08d}",
+        pk=rdv_id, patient__user_ptr_id=patient_id,
     )
     return render(request, "appointments/detail.html", {"rdv": rdv})
