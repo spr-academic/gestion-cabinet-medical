@@ -7,6 +7,10 @@
 {% for rdv in appointments %}
 <tr><td>{{ rdv.scheduled_at|date:"d/m/Y H:i" }}</td><td>{{ rdv.doctor.get_full_name|default:rdv.doctor.username }}</td>
 <td>{{ rdv.patient.get_full_name|default:rdv.patient.username }}</td><td>{{ rdv.duration_minutes }} min</td><td>{{ rdv.get_status_display }}</td>
-<td><a href="{% if patient %}{% url 'appointments:detail_rdv' patient.user_ptr_id rdv.pk %}{% else %}{% url 'appointments:fiche_rdv' rdv.pk %}{% endif %}">Détails</a></td></tr>
+<td><a href="{% if patient %}{% url 'appointments:detail_rdv' patient.user_ptr_id rdv.pk %}{% else %}{% url 'appointments:fiche_rdv' rdv.pk %}{% endif %}">Détails</a>
+{% if patient and rdv.status == "pending" %}
+  <a href="{% url 'appointments:modifier' patient.user_ptr_id rdv.pk %}">Modifier</a>
+{% endif %}
+</td></tr>
 {% empty %}<tr><td colspan="6">Aucun rendez-vous.</td></tr>{% endfor %}
 </table></html>

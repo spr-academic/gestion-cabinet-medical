@@ -1,4 +1,5 @@
-from django.views.generic import DetailView, ListView
+from django.urls import reverse
+from django.views.generic import DetailView, ListView, UpdateView
 from django.shortcuts import get_object_or_404, render
 
 from cabinet.models import Patient
@@ -40,3 +41,20 @@ class FicheRdv(DetailView):
     queryset = Appointment.objects.select_related("doctor", "patient")
     template_name = "appointments/detail.html"
     context_object_name = "rdv"
+
+
+class PatientAppointmentMixin:
+    def get_queryset(self):
+        return Appointment.objects.filter(patient__user_ptr_id=self.kwargs["patient_id"])
+
+    def get_success_url(self):
+        return reverse("appointments:mes_rdv", args=[self.kwargs["patient_id"]])
+
+
+class UpdateRdv(PatientAppointmentMixin, UpdateView):
+    fields = ("scheduled_at", "reason")
+    template_name = "appointments/form.html"
+    extra_context = {"title": "Modifier le rendez-vous"}
+
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Appointment.Status.PENDING)
