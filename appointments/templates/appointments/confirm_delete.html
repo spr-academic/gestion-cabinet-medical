@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Supprimer le rendez-vous</title>
+<h1>Supprimer le rendez-vous ?</h1>
+<p>{{ object.doctor }} · {{ object.scheduled_at|date:"d/m/Y H:i" }}</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Confirmer la suppression</button>
+</form>
+<a href="{% url 'appointments:mes_rdv' object.patient.user_ptr_id %}">Retour aux rendez-vous</a></html>

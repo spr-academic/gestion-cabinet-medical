@@ -18,6 +18,10 @@
     <button type="submit" {% if rdv.status == "cancelled" %}disabled{% endif %}>Annuler</button>
   </form>
 {% endif %}
+
+{% if patient %}
+  <a href="{% url 'appointments:supprimer' patient.user_ptr_id rdv.pk %}">Supprimer</a>
+{% endif %}
 </td></tr>
 {% empty %}<tr><td colspan="6">Aucun rendez-vous.</td></tr>{% endfor %}
 </table></html>

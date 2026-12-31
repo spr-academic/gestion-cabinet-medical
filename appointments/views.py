@@ -1,6 +1,6 @@
 from django.views.decorators.http import require_POST
-from django.urls import reverse
-from django.views.generic import DetailView, ListView, UpdateView
+from django.urls import reverse, reverse_lazy
+from django.views.generic import DeleteView, DetailView, ListView, UpdateView
 from django.shortcuts import get_object_or_404, redirect, render
 
 from cabinet.models import Patient
@@ -67,3 +67,11 @@ def cancel_rdv(request, patient_id, pk):
     rdv.status = Appointment.Status.CANCELLED
     rdv.save(update_fields=["status", "updated_at"])
     return redirect("appointments:mes_rdv", patient_id)
+
+
+class DeleteRdv(PatientAppointmentMixin, DeleteView):
+    template_name = "appointments/confirm_delete.html"
+    success_url = reverse_lazy("cabinet:liste_patients")
+
+    def get_success_url(self):
+        return self.success_url

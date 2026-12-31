@@ -4,6 +4,7 @@ from . import views
 
 app_name = "appointments"
 urlpatterns = [
+    path("<int:patient_id>/<int:pk>/supprimer/", views.DeleteRdv.as_view(), name="supprimer"),
     path("<int:patient_id>/<int:pk>/annuler/", views.cancel_rdv, name="annuler"),
     path("<int:patient_id>/<int:pk>/modifier/", views.UpdateRdv.as_view(), name="modifier"),
     path("", views.ListRdv.as_view(), name="liste_rdv"),
