@@ -9,9 +9,10 @@ def bonjour(request, classe):
     return HttpResponse(f"Bonjour {classe}", content_type="text/plain; charset=utf-8")
 
 
-def ListMedecin(request):
-    doctors = Doctor.objects.all().prefetch_related("specialities").order_by("username")
-    return render(request, "cabinet/medecins.html", {"doctors": doctors})
+class ListMedecin(ListView):
+    queryset = Doctor.objects.prefetch_related("specialities").order_by("username")
+    template_name = "cabinet/medecins.html"
+    context_object_name = "doctors"
 
 
 def DetailMedecin(request, matricule):
