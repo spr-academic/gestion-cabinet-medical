@@ -1,6 +1,7 @@
+from django.views.decorators.http import require_POST
 from django.urls import reverse
 from django.views.generic import DetailView, ListView, UpdateView
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from cabinet.models import Patient
 from .models import Appointment
@@ -58,3 +59,11 @@ class UpdateRdv(PatientAppointmentMixin, UpdateView):
 
     def get_queryset(self):
         return super().get_queryset().filter(status=Appointment.Status.PENDING)
+
+
+@require_POST
+def cancel_rdv(request, patient_id, pk):
+    rdv = get_object_or_404(Appointment, pk=pk, patient__user_ptr_id=patient_id)
+    rdv.status = Appointment.Status.CANCELLED
+    rdv.save(update_fields=["status", "updated_at"])
+    return redirect("appointments:mes_rdv", patient_id)
