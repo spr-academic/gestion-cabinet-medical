@@ -7,9 +7,9 @@ from django.utils import timezone
 class Appointment(models.Model):
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        CONFIRMED = "confirmed", "Confirmed"
-        CANCELLED = "cancelled", "Cancelled"
+        PENDING = "pending", "En attente"
+        CONFIRMED = "confirmed", "Confirmé"
+        CANCELLED = "cancelled", "Annulé"
 
     # ? Design decision: Used PROTECT to preserve appointment history.
     doctor = models.ForeignKey(
@@ -85,5 +85,5 @@ class Appointment(models.Model):
 
         # ! Reject new or rescheduled appointments in the past.
         raise ValidationError({
-            "scheduled_at": "Appointment must be in the future."
+            "scheduled_at": "Le rendez-vous doit être dans le futur."
         })
