@@ -1,4 +1,5 @@
 from io import StringIO
+from secrets import token_urlsafe
 
 from django.test import Client, TestCase
 from django.core.management import call_command
@@ -73,6 +74,36 @@ class AppointmentTests(TestCase):
     def test_demo_permissions(self):
         call_command("seed_demo", stdout=StringIO())
         self.assertEqual(Appointment.objects.count(), 10)
-        self.client.force_login(User.objects.get(username="secretaire1"))
-        self.assertEqual(self.client.get("/admin/appointments/appointment/").status_code, 200)
-        self.assertEqual(self.client.get(f"/admin/appointments/appointment/{self.rdv.pk}/delete/").status_code, 403)
+        secretary = User.objects.get(username="secretaire1")
+        password = token_urlsafe()
+        secretary.set_password(password)
+        secretary.save(update_fields=["password"])
+        response = self.client.post("/admin/login/", {
+            "username": secretary.username,
+            "password": password,
+            "next": "/admin/",
+        })
+        self.assertRedirects(response, "/admin/")
+        self.assertEqual(self.client.get("/admin/").wsgi_request.user, secretary)
+        self.assertSetEqual(secretary.get_all_permissions(), {
+            "appointments.view_appointment",
+            "appointments.add_appointment",
+            "appointments.change_appointment",
+            "cabinet.view_doctor",
+            "cabinet.view_patient",
+            "cabinet.view_speciality",
+        })
+
+        admin = User.objects.create_superuser(username="admin", email="admin@example.org", password=None)
+        url = "/admin/appointments/appointment/"
+        for user, delete_status in [(secretary, 403), (admin, 200)]:
+            with self.subTest(username=user.username):
+                if user == admin:
+                    self.client.force_login(admin)
+                listing = self.client.get(url)
+                self.assertContains(listing, "confirm_appointments")
+                self.assertContains(listing, "cancel_appointments")
+                self.assertEqual(b"delete_selected" in listing.content, user.is_superuser)
+                self.assertEqual(self.client.get(url + "add/").status_code, 200)
+                self.assertEqual(self.client.get(f"{url}{self.rdv.pk}/change/").status_code, 200)
+                self.assertEqual(self.client.get(f"{url}{self.rdv.pk}/delete/").status_code, delete_status)
