@@ -16,7 +16,7 @@ class ListMedecin(ListView):
 
 
 def DetailMedecin(request, matricule):
-    doctor = get_object_or_404(Doctor, pk=matricule)
+    doctor = get_object_or_404(Doctor, registration_number=matricule)
     appointments = doctor.appointment_set.select_related("patient")
     return render(request, "cabinet/medecin.html", {"doctor": doctor, "appointments": appointments})
 

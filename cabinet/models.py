@@ -20,7 +20,7 @@ class User(AbstractUser):
 class Patient(User):
     national_id = models.CharField(
         max_length=8,
-        primary_key=True,
+        unique=True,
         validators=[validate_eight_digit]
     )
 
@@ -41,7 +41,7 @@ class Speciality(models.Model):
 class Doctor(User):
     registration_number = models.CharField(
         max_length=6,
-        primary_key=True,
+        unique=True,
         validators=[MinLengthValidator(6)]
     )
 
