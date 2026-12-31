@@ -1,6 +1,6 @@
 from django.views.decorators.http import require_POST
 from django.urls import reverse, reverse_lazy
-from django.views.generic import DeleteView, DetailView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.shortcuts import get_object_or_404, redirect, render
 
 from cabinet.models import Patient
@@ -75,3 +75,19 @@ class DeleteRdv(PatientAppointmentMixin, DeleteView):
 
     def get_success_url(self):
         return self.success_url
+
+
+class PrendreRdv(PatientAppointmentMixin, CreateView):
+    model = Appointment
+    fields = ("doctor", "scheduled_at", "reason")
+    template_name = "appointments/form.html"
+    extra_context = {"title": "Prendre rendez-vous"}
+
+    def dispatch(self, request, *args, **kwargs):
+        self.patient = get_object_or_404(Patient, user_ptr_id=kwargs["patient_id"])
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.patient = self.patient
+        form.instance.status = Appointment.Status.PENDING
+        return super().form_valid(form)

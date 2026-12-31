@@ -2,6 +2,9 @@
 <html lang="fr"><meta charset="utf-8"><title>{{ title }}</title>
 <h1>{{ title }}</h1>
 <nav><a href="{% url 'cabinet:liste_patients' %}">Patients</a> · <a href="{% url 'appointments:liste_rdv' %}">Tous les rendez-vous</a></nav>
+{% if patient %}
+  <p><a href="{% url 'appointments:nouveau' patient.user_ptr_id %}">Prendre rendez-vous</a></p>
+{% endif %}
 <table>
 <tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Durée</th><th>Statut</th><th>Fiche</th></tr>
 {% for rdv in appointments %}
