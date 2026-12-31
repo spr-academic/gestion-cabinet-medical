@@ -8,7 +8,7 @@ from django.utils import timezone
 from .models import Appointment
 
 
-class AppointmentInline(admin.TabularInline):
+class AppointmentInline(admin.StackedInline):
     model = Appointment
     fields = ("scheduled_at", "doctor", "duration_minutes", "status")
     readonly_fields = fields

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from django.contrib.auth.forms import AdminUserCreationForm, UserCreationForm
+from django.contrib.auth.forms import AdminUserCreationForm
 
 from appointments.admin import AppointmentInline
 from .models import Doctor, Patient, Speciality, User
@@ -27,21 +27,19 @@ class CabinetUserAdmin(UserAdmin):
     )
 
 
-class PatientCreationForm(UserCreationForm):
-    class Meta(UserCreationForm.Meta):
-        model = Patient
-        fields = ("username", "email", "national_id", "phone_number", "birth_date")
+class RoleAdmin(admin.ModelAdmin):
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_unusable_password()
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(Patient)
-class PatientAdmin(UserAdmin):
+class PatientAdmin(RoleAdmin):
     list_display = ("last_name", "first_name", "national_id", "phone_number", "birth_date")
     ordering = ("last_name",)
-    add_form = PatientCreationForm
-    add_fieldsets = (
-        (None, {"fields": add_form.Meta.fields + ("password1", "password2")}),
-    )
-    fieldsets = UserAdmin.fieldsets + (
+    fieldsets = (
+        ("Compte", {"fields": ("username", "first_name", "last_name", "email")}),
         ("Patient", {"fields": ("national_id", "phone_number", "birth_date")}),
     )
     search_fields = ("last_name", "first_name", "national_id")
@@ -51,26 +49,17 @@ class PatientAdmin(UserAdmin):
         return ("national_id",) if obj else ()
 
 
-class DoctorCreationForm(UserCreationForm):
-    class Meta(UserCreationForm.Meta):
-        model = Doctor
-        fields = ("username", "email", "registration_number", "phone_number", "specialities")
-
-
 @admin.register(Doctor)
-class DoctorAdmin(UserAdmin):
+class DoctorAdmin(RoleAdmin):
     list_display = ("last_name", "first_name", "registration_number", "phone_number")
     list_filter = ("specialities",)
     ordering = ("last_name",)
-    add_form = DoctorCreationForm
-    add_fieldsets = (
-        (None, {"fields": add_form.Meta.fields + ("password1", "password2")}),
-    )
-    fieldsets = UserAdmin.fieldsets + (
+    fieldsets = (
+        ("Compte", {"fields": ("username", "first_name", "last_name", "email")}),
         ("Médecin", {"fields": ("registration_number", "phone_number", "specialities")}),
     )
     search_fields = ("last_name", "first_name", "registration_number")
-    filter_horizontal = UserAdmin.filter_horizontal + ("specialities",)
+    filter_horizontal = ("specialities",)
 
     def get_readonly_fields(self, request, obj=None):
         return ("registration_number",) if obj else ()
