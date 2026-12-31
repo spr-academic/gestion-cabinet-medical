@@ -66,7 +66,7 @@ Access the development server at http://127.0.0.1:8000.
 
 ## Documentation
 
-See [Case Study](docs/CASE_STUDY.md) for project requirements. 
+See [Case Study](docs/CASE_STUDY.md) for project requirements.
 
 - [Application back-office — Tableau de bord d’administration](docs/ADMIN_DASHBOARD.md)
 - [Application front-office — Vues fonctionnelles](docs/VIEWS.md)

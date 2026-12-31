@@ -40,6 +40,8 @@ La liste affiche 25 rendez-vous par page. Pour chaque médecin, la colonne « Mi
 
 ## Groupe Secrétaires
 
+Pour préparer la démonstration locale, exécuter `uv run python manage.py migrate`, puis `uv run python manage.py seed_demo`. Définir le mot de passe avec `uv run python manage.py changepassword secretaire1`. Le compte est créé sans mot de passe utilisable. La commande ajoute cinq spécialités, cinq médecins, cinq patients et dix rendez-vous fictifs. Pour créer le groupe et le compte manuellement, suivre les étapes ci-dessous.
+
 Dans « Groupes », créer le groupe « Secrétaires » avec les permissions suivantes.
 
 | Modèle | Permissions |
