@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Liste des patients</title>
+<h1>Liste des patients</h1>
+<ul>
+{% for patient in patients %}
+  <li>{{ patient.get_full_name|default:patient.username }}
+    — <a href="{% url 'appointments:mes_rdv' patient.pk %}">Mes rendez-vous</a></li>
+{% empty %}
+  <li>Aucun patient.</li>
+{% endfor %}
+</ul></html>
